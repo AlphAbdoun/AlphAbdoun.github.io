@@ -98,15 +98,36 @@ export function CaseStudy({ slug, onClose, onNavigate }: CaseStudyProps) {
                 </div>
               </dl>
 
-              <div className="relative mt-12 h-[clamp(260px,42vw,520px)] overflow-hidden rounded-3xl border border-line bg-surface">
-                <div
-                  className="absolute inset-0"
-                  style={{ background: "radial-gradient(100% 80% at 80% 0%, rgba(255,77,46,0.14), transparent 60%)" }}
-                />
-                <div className="relative h-full">
-                  <ProjectVisual kind={project.visual} active />
+              {project.images && project.images.length > 0 ? (
+                <div className="mt-12 grid gap-4 md:grid-cols-2">
+                  {project.images.map((image, imageIndex) => (
+                    <figure
+                      key={image.src}
+                      className={`overflow-hidden rounded-2xl border border-line bg-surface ${imageIndex === 0 ? "md:col-span-2" : ""}`}
+                    >
+                      <img
+                        src={image.src}
+                        alt={image.alt}
+                        width={image.width}
+                        height={image.height}
+                        loading={imageIndex === 0 ? "eager" : "lazy"}
+                        decoding="async"
+                        className="block h-auto w-full"
+                      />
+                    </figure>
+                  ))}
                 </div>
-              </div>
+              ) : (
+                <div className="relative mt-12 h-[clamp(260px,42vw,520px)] overflow-hidden rounded-3xl border border-line bg-surface">
+                  <div
+                    className="absolute inset-0"
+                    style={{ background: "radial-gradient(100% 80% at 80% 0%, rgba(255,77,46,0.14), transparent 60%)" }}
+                  />
+                  <div className="relative h-full">
+                    <ProjectVisual kind={project.visual} active />
+                  </div>
+                </div>
+              )}
 
               {project.metrics.length > 0 ? (
                 <div className="mt-12 grid grid-cols-3 gap-6">

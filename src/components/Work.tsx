@@ -6,7 +6,7 @@ import { easeOutExpo } from "../lib/motion";
 import { ArrowIcon, Reveal, SectionHeader } from "./primitives";
 import { ProjectVisual } from "./ProjectVisual";
 
-const spans = ["md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7", "md:col-span-7", "md:col-span-5"];
+const spans = ["md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7", "md:col-span-7", "md:col-span-5", "md:col-span-12"];
 
 interface CardProps {
   project: Project;
@@ -16,6 +16,7 @@ interface CardProps {
 
 function ProjectCard({ project, index, onOpen }: CardProps) {
   const reduce = useReducedMotion();
+  const cover = project.images?.[0];
   const [hover, setHover] = useState(false);
   const rx = useMotionValue(0);
   const ry = useMotionValue(0);
@@ -73,8 +74,33 @@ function ProjectCard({ project, index, onOpen }: CardProps) {
             animate={{ scale: hover && !reduce ? 1.03 : 1 }}
             transition={{ duration: 0.9, ease: easeOutExpo }}
           >
-            <ProjectVisual kind={project.visual} active={hover || Boolean(reduce)} />
+            {cover?.kind === "mobile" ? (
+              <img
+                src={cover.src}
+                alt=""
+                width={cover.width}
+                height={cover.height}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
+            ) : cover ? (
+              <div className="absolute left-6 right-0 top-16 overflow-hidden rounded-tl-xl border-l border-t border-line-strong shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)] md:left-8">
+                <img
+                  src={cover.src}
+                  alt=""
+                  width={cover.width}
+                  height={cover.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="block h-auto w-full min-w-[520px]"
+                />
+              </div>
+            ) : (
+              <ProjectVisual kind={project.visual} active={hover || Boolean(reduce)} />
+            )}
           </motion.div>
+          {cover?.kind === "mobile" ? <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/40 via-transparent to-transparent" /> : null}
           <div className="absolute left-4 top-4 flex gap-2">
             <span className="rounded-full border border-line bg-bg/70 px-2.5 py-1 font-mono text-[10.5px] text-muted backdrop-blur">
               {project.status}
@@ -138,7 +164,7 @@ export function Work({ onOpen }: WorkProps) {
         <SectionHeader
           label="Selected work"
           title={[<span id="work-title">Things I built</span>, <span className="serif-accent text-muted">and shipped.</span>]}
-          aside={<p>Enterprise assistants, conversational agents and small tools that make everyday life easier. Open any project for the full story.</p>}
+          aside={<p>Language interfaces to enterprise data, computer vision, and the apps I build for my own family and my chess. Open any project for the full story.</p>}
         />
         <div className="grid gap-x-8 gap-y-16 md:grid-cols-12">
           {projects.map((project, index) => (
