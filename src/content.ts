@@ -136,7 +136,7 @@ export const projects: Project[] = [
       { value: "11", label: "move classes" },
       { value: "3", label: "depth presets: 12, 16, 20" },
     ],
-    links: [],
+    links: [{ label: "Source on GitHub", href: "https://github.com/AlphAbdoun/etude-chess" }],
   },
   {
     slug: "opening-trainer",
@@ -287,7 +287,7 @@ export const archive: ArchiveItem[] = [
   { title: "Insurance claims forecasting", year: "2025", domain: "Hackathon · Actuarial", stack: ["ML", "Chain Ladder"], summary: "Finalist at Mathurance: ML combined with Chain Ladder for claim reserves." },
   { title: "Limoncetto", year: "2024 – 2025", domain: "HCI · Mobile", stack: ["UI design", "Mobile"], summary: "Ordering, reviews and promotions app for an Algerian juice startup." },
   { title: "FIFA player valuation", year: "2024", domain: "Machine learning", stack: ["Random Forest", "XGBoost"], summary: "Player price prediction with careful feature engineering." },
-  { title: "Multi-factor authentication", year: "2024", domain: "Security · Web", stack: ["Face recognition", "Web"], summary: "Email, password and face recognition login with full audit logging." },
+  { title: "Multi-factor authentication", year: "2024", domain: "Security · Web", stack: ["Node.js", "Express", "TOTP", "scrypt"], summary: "Password and authenticator-app sign-in with lockout, signed sessions and an audit log, tested against the RFC vectors." },
   { title: "Timetable generator", year: "2024", domain: "Optimization · C++", stack: ["C++", "Heuristics", "GUI"], summary: "Desktop timetable generator built on custom scheduling heuristics." },
   { title: "FlashFrame", year: "2023 – 2024", domain: "Mobile", stack: ["Flutter", "Firebase"], summary: "Marketplace connecting people with photographers: portfolios, booking, messaging." },
   { title: "Odoo module", year: "2025", domain: "ERP", stack: ["Odoo", "Python", "Docker Compose"], summary: "Custom Odoo addon developed in a Docker Compose environment." },
