@@ -141,35 +141,47 @@ function Evaluation({ active }: { active: boolean }) {
   );
 }
 
-const docs = ["1830", "1954", "1962"];
+const lessons = [
+  { title: "الاحتلال", year: "1830" },
+  { title: "الثورة التحريرية", year: "1954" },
+  { title: "الاستقلال", year: "1962" },
+];
 
 function Retrieval({ active }: { active: boolean }) {
   return (
-    <div className="flex h-full w-full items-center justify-center gap-6 px-6">
-      <div className="flex flex-col gap-2">
-        {docs.map((year, index) => (
-          <motion.div
-            key={year}
-            className="flex h-9 w-24 items-center gap-2 rounded-md border px-2 font-mono text-[11px]"
-            animate={{
-              borderColor: active && index > 0 ? "rgba(255,77,46,0.6)" : "rgba(255,255,255,0.12)",
-              x: active && index > 0 ? 6 : 0,
-            }}
-            transition={{ delay: active ? index * 0.1 : 0 }}
-          >
-            <span className="h-3 w-2.5 rounded-[2px] bg-white/20" />
-            {year}
-          </motion.div>
-        ))}
-      </div>
-      <motion.div className="h-px w-10 bg-accent" animate={{ scaleX: active ? 1 : 0.2 }} style={{ originX: 0 }} />
+    <div dir="rtl" lang="ar" className="flex h-full w-full flex-col items-center justify-center gap-4 px-6 font-arabic">
       <motion.div
-        className="max-w-[160px] rounded-xl border border-white/10 bg-white/[0.04] p-3 text-[12px] leading-snug text-muted"
-        animate={{ opacity: active ? 1 : 0.6 }}
+        className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[13px] text-ink"
+        animate={{ opacity: active ? 1 : 0.7, y: active ? 0 : 4 }}
       >
-        <span className="text-ink">1 November 1954</span> marks the start of the war of independence.
-        <span className="mt-1 block font-mono text-[10px] text-accent">2 sources</span>
+        متى اندلعت الثورة التحريرية؟
       </motion.div>
+      <div className="flex items-center gap-4">
+        <div className="flex flex-col gap-2">
+          {lessons.map((lesson, index) => (
+            <motion.div
+              key={lesson.year}
+              className="flex h-9 w-32 items-center justify-between gap-2 rounded-md border px-2.5 text-[12px] text-muted"
+              animate={{
+                borderColor: active && index === 1 ? "rgba(255,77,46,0.6)" : "rgba(255,255,255,0.12)",
+                x: active && index === 1 ? -6 : 0,
+              }}
+              transition={{ delay: active ? index * 0.1 : 0 }}
+            >
+              <span className={index === 1 ? "text-ink" : undefined}>{lesson.title}</span>
+              <span className="font-mono text-[10px]">{lesson.year}</span>
+            </motion.div>
+          ))}
+        </div>
+        <motion.div className="h-px w-8 bg-accent" animate={{ scaleX: active ? 1 : 0.2 }} style={{ originX: 1 }} />
+        <motion.div
+          className="max-w-[160px] rounded-xl border border-white/10 bg-white/[0.04] p-3 text-[13px] leading-relaxed text-muted"
+          animate={{ opacity: active ? 1 : 0.6 }}
+        >
+          اندلعت الثورة التحريرية في <span className="text-ink">أول نوفمبر 1954</span>.
+          <span className="mt-1 block text-[11px] text-accent">مصدران من المنهاج</span>
+        </motion.div>
+      </div>
     </div>
   );
 }
