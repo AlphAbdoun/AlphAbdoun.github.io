@@ -1,4 +1,4 @@
-# Ahcene Rayan Abdoun · Portfolio
+# ABDOUN Ahcene Rayan · Portfolio
 
 Personal portfolio of an AI engineer: language interfaces to enterprise data, LLM agents and on-premise AI.
 

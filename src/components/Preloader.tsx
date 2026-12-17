@@ -61,7 +61,7 @@ export function Preloader({ onDone }: PreloaderProps) {
       aria-hidden="true"
     >
       <div className="flex items-center justify-between">
-        <span className="label">Ahcene Rayan Abdoun</span>
+        <span className="label">ABDOUN Ahcene Rayan</span>
         <span className="label">AI Engineer</span>
       </div>
       <div className="flex items-end justify-between gap-6">

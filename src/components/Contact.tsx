@@ -86,7 +86,7 @@ export function Contact() {
         style={{ x }}
         aria-hidden="true"
       >
-        Ahcene Rayan Abdoun
+        ABDOUN Ahcene Rayan
       </motion.p>
 
       <div className="shell relative flex flex-col gap-4 border-t border-line py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">

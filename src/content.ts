@@ -11,8 +11,8 @@ import type {
 
 export const profile: Profile = {
   firstName: "Ahcene Rayan",
-  lastName: "Abdoun",
-  fullName: "Ahcene Rayan Abdoun",
+  lastName: "ABDOUN",
+  fullName: "ABDOUN Ahcene Rayan",
   role: "AI Engineer at SONATRACH",
   headline: "I build language interfaces to enterprise data.",
   intro:

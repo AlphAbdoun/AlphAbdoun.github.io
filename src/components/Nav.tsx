@@ -54,7 +54,7 @@ export function Nav() {
               className="group flex items-baseline gap-2 text-[15px] font-medium tracking-tight"
             >
               <span className="serif-accent text-2xl text-accent transition-transform duration-500 group-hover:-rotate-6">ra</span>
-              <span className="hidden sm:inline">Rayan Abdoun</span>
+              <span className="hidden sm:inline">ABDOUN Ahcene Rayan</span>
             </button>
 
             <div className="hidden items-center gap-8 md:flex">

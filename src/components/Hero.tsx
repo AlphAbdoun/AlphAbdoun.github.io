@@ -50,17 +50,17 @@ export function Hero({ ready }: HeroProps) {
                 animateOnMount
                 delay={0.05}
                 lines={[
-                  <>Rayan</>,
+                  <>ABDOUN</>,
                   <>
-                    Abdoun<span className="text-accent">.</span>
+                    Ahcene Rayan<span className="text-accent">.</span>
                   </>,
                 ]}
               />
             ) : (
               <span className="invisible">
-                Rayan
+                ABDOUN
                 <br />
-                Abdoun.
+                Ahcene Rayan.
               </span>
             )}
           </h1>
