@@ -263,6 +263,10 @@ export const projects: Project[] = [
     status: "Academic",
     stack: ["Python", "Sentence Transformers", "FAISS", "gensim", "scikit-learn", "BeautifulSoup"],
     visual: "retrieval",
+    images: [
+      { kind: "desktop", src: "projects/dhakirat-el-djazair/assistant.webp", alt: "Interface design of the Dhakirat El Djazair assistant in Arabic: answers about the revolution and the Soummam congress with curriculum sources, a card of the day and a quiz in progress", width: 1440, height: 900 },
+      { kind: "desktop", src: "projects/dhakirat-el-djazair/review.webp", alt: "Interface design of the Dhakirat El Djazair review screen: a quiz question on the Soummam congress, a flashcard with spaced repetition and the user's decks", width: 1440, height: 900 },
+    ],
     problem:
       "General models are vague and often wrong on Algerian history. Students need answers grounded in the curriculum they are tested on, in Arabic.",
     approach: [

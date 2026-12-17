@@ -17,7 +17,7 @@
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-arabic: "IBM Plex Sans Arabic", "Geist", "Segoe UI", Tahoma, sans-serif;
+  --font-arabic: "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
