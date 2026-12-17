@@ -1,0 +1,246 @@
+import { motion } from "framer-motion";
+import type { ProjectVisual as VisualKind } from "../types";
+
+interface VisualProps {
+  kind: VisualKind;
+  active: boolean;
+}
+
+const nodes = ["NL", "Intent", "NER", "Link", "MDX"];
+
+function Pipeline({ active }: { active: boolean }) {
+  return (
+    <div className="flex h-full w-full items-center justify-center px-6">
+      <div className="flex w-full max-w-[420px] items-center">
+        {nodes.map((node, index) => (
+          <div key={node} className="flex flex-1 items-center last:flex-none">
+            <motion.div
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border font-mono text-[10px] sm:h-14 sm:w-14 sm:text-[11px]"
+              animate={{
+                borderColor: active ? "rgba(255,77,46,0.7)" : "rgba(255,255,255,0.14)",
+                backgroundColor: active ? "rgba(255,77,46,0.12)" : "rgba(255,255,255,0.02)",
+              }}
+              transition={{ delay: active ? index * 0.08 : 0, duration: 0.4 }}
+            >
+              {node}
+            </motion.div>
+            {index < nodes.length - 1 ? (
+              <div className="relative mx-1 h-px flex-1 bg-white/10">
+                <motion.div
+                  className="absolute inset-y-0 left-0 bg-accent"
+                  animate={{ width: active ? "100%" : "0%" }}
+                  transition={{ delay: active ? index * 0.08 + 0.05 : 0, duration: 0.3 }}
+                />
+              </div>
+            ) : null}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const messages: { side: "in" | "out"; text: string }[] = [
+  { side: "out", text: "Salam! Commande n° 1042, crème hydratante x2, livraison Blida. Nconfirmiw ?" },
+  { side: "in", text: "wah nconfirmi, ba3d 17h ida tqder" },
+  { side: "out", text: "Saha! Confirmée. J'ai noté : après 17h pour le livreur." },
+];
+
+function Chat({ active }: { active: boolean }) {
+  return (
+    <div className="flex h-full w-full flex-col justify-center gap-2.5 px-6 sm:px-10">
+      {messages.map((message, index) => (
+        <motion.div
+          key={message.text}
+          className={`max-w-[78%] rounded-2xl px-3.5 py-2 text-[12px] leading-snug sm:text-[13px] ${
+            message.side === "in" ? "self-end rounded-br-md bg-ok/15 text-ink" : "self-start rounded-bl-md bg-white/[0.06] text-muted"
+          }`}
+          animate={{ opacity: active ? 1 : 0.55, y: active ? 0 : 4 }}
+          transition={{ delay: active ? index * 0.12 : 0, duration: 0.45 }}
+        >
+          {message.text}
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+const appointments = [
+  { day: "Mon 12", title: "Pediatrician", tag: "Health" },
+  { day: "Wed 14", title: "Parent-teacher meeting", tag: "School" },
+  { day: "Sat 17", title: "Car insurance renewal", tag: "Car" },
+];
+
+function Calendar({ active }: { active: boolean }) {
+  return (
+    <div className="flex h-full w-full items-center justify-center px-6">
+      <div className="w-full max-w-[340px] space-y-2">
+        {appointments.map((item, index) => (
+          <motion.div
+            key={item.title}
+            className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5"
+            animate={{ x: active ? 0 : index % 2 === 0 ? -6 : 6, borderColor: active && index === 0 ? "rgba(255,77,46,0.6)" : "rgba(255,255,255,0.1)" }}
+            transition={{ delay: active ? index * 0.08 : 0, duration: 0.45 }}
+          >
+            <span className="w-14 shrink-0 font-mono text-[11px] text-muted">{item.day}</span>
+            <span className="flex-1 truncate text-[13px]">{item.title}</span>
+            <span className="rounded-full border border-white/10 px-2 py-0.5 font-mono text-[10px] text-muted">{item.tag}</span>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const pieces: Record<number, string> = {
+  3: "♛", 4: "♚", 11: "♟", 12: "♟", 21: "♞", 51: "♙", 52: "♙", 59: "♕", 60: "♔", 61: "♗", 62: "♘",
+};
+
+function Board({ active }: { active: boolean }) {
+  return (
+    <div className="flex h-full w-full items-center justify-center">
+      <div className="relative grid aspect-square h-[78%] grid-cols-8 overflow-hidden rounded-lg border border-white/10">
+        {Array.from({ length: 64 }, (_, square) => {
+          const dark = (Math.floor(square / 8) + (square % 8)) % 2 === 1;
+          return (
+            <div
+              key={square}
+              className={`flex items-center justify-center text-[clamp(10px,2.2vw,20px)] leading-none ${dark ? "bg-white/[0.07]" : "bg-white/[0.02]"} ${
+                square === 52 || square === 36 ? "!bg-accent/25" : ""
+              }`}
+            >
+              <span className={square < 32 ? "text-muted" : "text-ink"}>{pieces[square] ?? ""}</span>
+            </div>
+          );
+        })}
+        <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 8 8" aria-hidden="true">
+          <motion.path
+            d="M4.5 6.5 L4.5 4.6"
+            stroke="#ff4d2e"
+            strokeWidth="0.14"
+            strokeLinecap="round"
+            fill="none"
+            animate={{ pathLength: active ? 1 : 0 }}
+            transition={{ duration: 0.6 }}
+          />
+          <motion.circle cx="4.5" cy="4.5" r="0.18" fill="#ff4d2e" animate={{ opacity: active ? 1 : 0 }} />
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+const evaluation = [0.2, 0.3, 0.1, 0.4, 0.5, 0.3, 0.9, 1.1, -0.6, -0.4, -0.8, -0.2, 0.4, 1.6, 2.2, 2.8, 3.4];
+
+function Evaluation({ active }: { active: boolean }) {
+  const width = 320;
+  const height = 140;
+  const points = evaluation.map((value, index) => {
+    const x = (index / (evaluation.length - 1)) * width;
+    const y = height / 2 - (value / 4) * (height / 2);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+  const blunder = 8;
+  const blunderX = (blunder / (evaluation.length - 1)) * width;
+  const blunderY = height / 2 - ((evaluation[blunder] ?? 0) / 4) * (height / 2);
+  return (
+    <div className="flex h-full w-full items-center justify-center px-6">
+      <svg viewBox={`0 0 ${width} ${height}`} className="w-full max-w-[420px]" aria-hidden="true">
+        <line x1="0" x2={width} y1={height / 2} y2={height / 2} stroke="rgba(255,255,255,0.12)" strokeDasharray="3 4" />
+        <motion.polyline
+          points={points.join(" ")}
+          fill="none"
+          stroke="#eeece7"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+          initial={false}
+          animate={{ pathLength: active ? 1 : 0.6 }}
+          transition={{ duration: 0.9 }}
+        />
+        <motion.circle cx={blunderX} cy={blunderY} r="5" fill="#ff4d2e" animate={{ scale: active ? [1, 1.6, 1] : 1 }} transition={{ duration: 0.8 }} />
+        <text x={blunderX + 9} y={blunderY + 4} fill="#ff4d2e" fontSize="11" fontFamily="Geist Mono, monospace">
+          ?? blunder
+        </text>
+      </svg>
+    </div>
+  );
+}
+
+const docs = ["1830", "1954", "1962"];
+
+function Retrieval({ active }: { active: boolean }) {
+  return (
+    <div className="flex h-full w-full items-center justify-center gap-6 px-6">
+      <div className="flex flex-col gap-2">
+        {docs.map((year, index) => (
+          <motion.div
+            key={year}
+            className="flex h-9 w-24 items-center gap-2 rounded-md border px-2 font-mono text-[11px]"
+            animate={{
+              borderColor: active && index > 0 ? "rgba(255,77,46,0.6)" : "rgba(255,255,255,0.12)",
+              x: active && index > 0 ? 6 : 0,
+            }}
+            transition={{ delay: active ? index * 0.1 : 0 }}
+          >
+            <span className="h-3 w-2.5 rounded-[2px] bg-white/20" />
+            {year}
+          </motion.div>
+        ))}
+      </div>
+      <motion.div className="h-px w-10 bg-accent" animate={{ scaleX: active ? 1 : 0.2 }} style={{ originX: 0 }} />
+      <motion.div
+        className="max-w-[160px] rounded-xl border border-white/10 bg-white/[0.04] p-3 text-[12px] leading-snug text-muted"
+        animate={{ opacity: active ? 1 : 0.6 }}
+      >
+        <span className="text-ink">1 November 1954</span> marks the start of the war of independence.
+        <span className="mt-1 block font-mono text-[10px] text-accent">2 sources</span>
+      </motion.div>
+    </div>
+  );
+}
+
+function Agents({ active }: { active: boolean }) {
+  return (
+    <div className="relative flex h-full w-full items-center justify-around px-10">
+      {["Spy", "Sniper"].map((name, index) => (
+        <div key={name} className="flex flex-col items-center gap-3">
+          <motion.div
+            className="flex h-16 w-16 items-center justify-center rounded-full border font-mono text-[11px]"
+            animate={{
+              borderColor: active ? (index === 0 ? "rgba(255,77,46,0.8)" : "rgba(185,194,255,0.8)") : "rgba(255,255,255,0.14)",
+              scale: active ? 1.06 : 1,
+            }}
+          >
+            DQN
+          </motion.div>
+          <span className="label">{name}</span>
+        </div>
+      ))}
+      <motion.div
+        className="absolute left-1/2 top-[22%] max-w-[46%] -translate-x-1/2 rounded-xl border border-white/10 bg-bg/80 px-3 py-2 text-center text-[11.5px] text-muted"
+        animate={{ opacity: active ? 1 : 0, y: active ? 0 : 6 }}
+      >
+        "The guest by the window keeps glancing at the statue."
+      </motion.div>
+    </div>
+  );
+}
+
+export function ProjectVisual({ kind, active }: VisualProps) {
+  switch (kind) {
+    case "pipeline":
+      return <Pipeline active={active} />;
+    case "chat":
+      return <Chat active={active} />;
+    case "calendar":
+      return <Calendar active={active} />;
+    case "board":
+      return <Board active={active} />;
+    case "evaluation":
+      return <Evaluation active={active} />;
+    case "retrieval":
+      return <Retrieval active={active} />;
+    case "agents":
+      return <Agents active={active} />;
+  }
+}
