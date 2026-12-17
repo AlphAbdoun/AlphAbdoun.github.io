@@ -24,4 +24,13 @@ npm run build
 
 ## Edit content
 
-Everything on the page comes from `src/content.ts`, typed by `src/types.ts`. Add a project to `projects` and it gets a card and a case study automatically. Replace `public/cv/Abdoun_Rayan_CV.pdf` to update the résumé.
+Everything on the page comes from `src/content.ts`, typed by `src/types.ts`. Add a project to `projects` and it gets a card and a case study automatically. 
+## Résumé
+
+The LaTeX source lives in `resume/CV_2026.tex`. Build it and copy the PDF into the site:
+
+```bash
+cd resume
+pdflatex CV_2026.tex && pdflatex CV_2026.tex
+cp CV_2026.pdf ../public/cv/Abdoun_Rayan_CV.pdf
+```

@@ -1,0 +1,136 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesanspro}
+\usepackage[left=1.5cm,right=1.5cm,top=1.3cm,bottom=1.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{1A1A1F}
+\definecolor{muted}{HTML}{5E5E66}
+\definecolor{accent}{HTML}{D23A1E}
+
+\color{ink}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.1em,itemsep=1.5pt,topsep=3pt,parsep=0pt,label={\color{accent}\textbullet}}
+
+\titleformat{\section}{\large\bfseries\color{ink}}{}{0em}{}[{\color{accent}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{11pt}{6pt}
+
+\newcommand{\entry}[4]{%
+  \textbf{#1} \hfill {\color{muted}#2}\\
+  {\itshape #3} \hfill {\color{muted}#4}\par}
+\newcommand{\project}[3]{%
+  \item \textbf{#1} \hfill {\color{muted}\small #2}\\ #3}
+
+\begin{document}
+
+%----------------------------------------------------------------------------
+\begin{center}
+  \IfFileExists{image.jpg}{\includegraphics[width=2.6cm]{image.jpg}\\[5pt]}{}
+  {\fontsize{22}{26}\selectfont\bfseries ABDOUN Ahcene Rayan}\\[3pt]
+  {\large AI Engineer \textbullet{} LLM Agents, NLP and Enterprise Data}\\[5pt]
+  {\color{muted}
+  \href{mailto:ahcene.abdoun@ensia.edu.dz}{ahcene.abdoun@ensia.edu.dz} ~|~ +213 561 559 964 ~|~ Algiers, Algeria\\
+  \href{https://github.com/AlphAbdoun}{github.com/AlphAbdoun} ~|~
+  \href{https://www.linkedin.com/in/ahcene-rayan-abdoun-b18657263/}{linkedin.com/in/ahcene-rayan-abdoun}}
+\end{center}
+
+\section*{Profile}
+AI engineer at SONATRACH and ENSIA graduate in Artificial Intelligence and Data Science. I build language
+interfaces to enterprise data: shipped an on-premise French assistant that turns questions into MDX over SSAS
+OLAP cubes at Air Algérie, and I build practical tools on the side, from a family appointment app to chess
+analysis software. Datathon winner (1\textsuperscript{st} DataHack 2026, 2\textsuperscript{nd} HAICK 2025), comfortable
+from model fine-tuning to FastAPI, Docker and on-premise deployment.
+
+\section*{Experience}
+
+\entry{SONATRACH}{TRC headquarters, Sidi Arcine, Algiers}{AI Engineer}{Jun 2026 -- Present}
+
+\vspace{7pt}
+\entry{Air Algérie -- Industrial Final Year Project}{Algiers}{NLP-based assistant for data exploitation}{Feb 2025 -- Jun 2026}
+{\color{muted}\small Supervisors: Dr. Mabrek Zahia (ENSIA), Mr. Hamici Mohammed (Air Algérie). Defended June 2026, viva grade Very Good.}
+\begin{itemize}
+  \item Built a French conversational assistant that lets non-technical staff query SSAS multidimensional OLAP cubes
+        in natural language; deployed on-premise at Air Algérie.
+  \item Designed an eight-stage hybrid pipeline: LLM reformulation and intent classification, fine-tuned XLM-RoBERTa
+        NER, lexicon enhancement, embedding-based measure linking, LLM semantic role assignment, dimension linking with
+        disambiguation, and template-based MDX generation that keeps every query syntactically valid.
+  \item Benchmarked five NER approaches (CRF, BiLSTM-CRF, CamemBERT, XLM-RoBERTa, Gemma few-shot) on a custom
+        French BI dataset; XLM-RoBERTa achieved the best F1.
+  \item Delivered the full stack: FastAPI backend, React front end, PyTorch and Hugging Face training and serving,
+        Docker and Nginx on-premise deployment; wrote the adoption case (SWOT, Lean Canvas, financial projections, FMEA).
+\end{itemize}
+
+\vspace{5pt}
+\entry{NAFTAL -- Head Office}{Chéraga, Algiers}{Data Science Intern, gas and oil price forecasting}{Sep 2024 -- Oct 2024}
+\begin{itemize}
+  \item Forecast 2025 gas, oil and unleaded gasoline prices with ARIMA, SARIMA and regression models; validated the
+        results with industry experts for strategic energy planning.
+\end{itemize}
+
+\section*{Technical Skills}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+  \textbf{LLMs \& NLP} & Hugging Face Transformers, fine-tuning (XLM-RoBERTa, CamemBERT), NER, RAG, LLM agents and tool use, evaluation sets, French and Arabic text \\
+  \textbf{Machine Learning} & PyTorch, TensorFlow, Keras, scikit-learn, XGBoost, reinforcement learning (DQN), time series (ARIMA, SARIMA), OpenCV \\
+  \textbf{Data \& BI} & SQL, MDX, SSAS OLAP cubes, Pandas, NumPy, big data analytics and visualization \\
+  \textbf{Engineering} & Python, FastAPI, Docker, Nginx, Linux, Git, React, TypeScript, Flutter, Dart, Firebase, C, C++, Java, R, Bash \\
+  \textbf{Languages} & Arabic (native), French (fluent), English (professional) \\
+\end{tabularx}
+
+\section*{Selected Projects}
+\begin{itemize}
+  \project{Rappel Famille -- family appointment tracker (mobile)}{Personal}
+  {Mobile app my family uses to track every appointment in one place: doctors, school, car insurance renewals and
+  more, with reminders ahead of time.}
+
+  \project{Chess Opening Trainer and Game Analyzer (desktop)}{Personal}
+  {Two desktop apps: one drills an opening repertoire by playing the opponent's book moves and checking yours; the
+  other analyses your games with a local chess engine, plots the evaluation and flags blunders, fully offline.}
+
+  \project{Dhakirat El Djazair -- NLP with RAG}{Oct 2024 -- Mar 2025}
+  {Lightweight LLM with retrieval-augmented generation that answers Algerian history questions, with gamified quizzes.}
+
+  \project{LLM-Assisted Game AI -- Reinforcement Learning}{Feb 2025 -- May 2025}
+  {SpyParty-style game with two DQN agents, enhanced by a local LLM (TinyLlama) for natural language reasoning.}
+
+  \project{Wireless Intrusion Detection System}{Oct 2024 -- Apr 2025}
+  {Real-time network intrusion detector applying machine learning to wireless signals.}
+
+  \project{More}{2023 -- 2025}
+  {FIFA player price prediction (Random Forest, XGBoost); multi-factor authentication web app with face recognition;
+  C++ timetable generator with custom heuristics; FlashFrame, a mobile platform connecting users and photographers;
+  Limoncetto ordering app (HCI); CourseSeeker school platform.}
+\end{itemize}
+
+\section*{Competitions \& Awards}
+\begin{itemize}
+  \project{1\textsuperscript{st} Place -- DataHack 2026}{Feb 2026}{Data science competition by the CSE Club, ESI Algiers.}
+  \project{2\textsuperscript{nd} Place -- HAICK 2025 Datathon}{2025}{Core member of team Dok\_tban; built efficient ML pipelines and delivered fast results across diverse tracks.}
+  \project{Finalist -- Mathurance Hackathon}{2025}{NHSM Algiers; AI algorithm improving insurance claim forecasting with ML and Chain Ladder.}
+  \project{Participant -- ADC 4.0 Datathon}{2025}{IEC Club, ENP Algiers; five predictive challenges for BNP Paribas, Yassir and Grant Thornton; led data wrangling, modeling and leaderboard strategy.}
+  \project{Participant -- AI Fest Challenge and My Idea Ideathon}{2021 -- 2022}{GDSC ENSIA path optimization contest (A*, Dijkstra, greedy best-first); ENSIA ideathon on smart farming.}
+\end{itemize}
+
+\section*{Teaching \& Community}
+\begin{itemize}
+  \project{Mentor -- HAICK 2026 Datathon}{Dec 2025}{Coached teams on ML problem framing, pipeline design and leaderboard strategy.}
+  \project{Instructor -- AI Camp, School of AI Algiers Club (ESI)}{Late 2025}{Taught AI and machine learning fundamentals through hands-on workshops.}
+\end{itemize}
+
+\section*{Education}
+\entry{ENSIA -- National Higher School of Artificial Intelligence}{Sidi Abdellah, Algiers}{Engineer's degree in Artificial Intelligence and Data Science}{Sep 2021 -- Jun 2026}
+{\small Final year project defended with distinction (viva grade: Very Good). Master-level coursework: machine learning,
+NLP, computer vision, speech processing, reinforcement learning, time series, big data analytics, high performance
+computing, enterprise computing, AI ethics.}
+
+\vspace{6pt}
+\entry{Technical High School -- Belouizdad}{Algiers}{Baccalaureate, Science and Technology track, 17.60 / 20}{Sep 2018 -- Jul 2021}
+
+\end{document}

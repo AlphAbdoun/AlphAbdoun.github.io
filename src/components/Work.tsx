@@ -6,7 +6,7 @@ import { easeOutExpo } from "../lib/motion";
 import { ArrowIcon, Reveal, SectionHeader } from "./primitives";
 import { ProjectVisual } from "./ProjectVisual";
 
-const spans = ["md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7", "md:col-span-7", "md:col-span-5", "md:col-span-12"];
+const spans = ["md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7", "md:col-span-7", "md:col-span-5"];
 
 interface CardProps {
   project: Project;

@@ -40,31 +40,6 @@ function Pipeline({ active }: { active: boolean }) {
   );
 }
 
-const messages: { side: "in" | "out"; text: string }[] = [
-  { side: "out", text: "Salam! Commande n° 1042, crème hydratante x2, livraison Blida. Nconfirmiw ?" },
-  { side: "in", text: "wah nconfirmi, ba3d 17h ida tqder" },
-  { side: "out", text: "Saha! Confirmée. J'ai noté : après 17h pour le livreur." },
-];
-
-function Chat({ active }: { active: boolean }) {
-  return (
-    <div className="flex h-full w-full flex-col justify-center gap-2.5 px-6 sm:px-10">
-      {messages.map((message, index) => (
-        <motion.div
-          key={message.text}
-          className={`max-w-[78%] rounded-2xl px-3.5 py-2 text-[12px] leading-snug sm:text-[13px] ${
-            message.side === "in" ? "self-end rounded-br-md bg-ok/15 text-ink" : "self-start rounded-bl-md bg-white/[0.06] text-muted"
-          }`}
-          animate={{ opacity: active ? 1 : 0.55, y: active ? 0 : 4 }}
-          transition={{ delay: active ? index * 0.12 : 0, duration: 0.45 }}
-        >
-          {message.text}
-        </motion.div>
-      ))}
-    </div>
-  );
-}
-
 const appointments = [
   { day: "Mon 12", title: "Pediatrician", tag: "Health" },
   { day: "Wed 14", title: "Parent-teacher meeting", tag: "School" },
@@ -230,8 +205,6 @@ export function ProjectVisual({ kind, active }: VisualProps) {
   switch (kind) {
     case "pipeline":
       return <Pipeline active={active} />;
-    case "chat":
-      return <Chat active={active} />;
     case "calendar":
       return <Calendar active={active} />;
     case "board":

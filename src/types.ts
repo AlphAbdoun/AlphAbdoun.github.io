@@ -5,7 +5,6 @@ export interface ExternalLink {
 
 export type ProjectVisual =
   | "pipeline"
-  | "chat"
   | "calendar"
   | "board"
   | "evaluation"

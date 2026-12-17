@@ -18,7 +18,7 @@ export const profile: Profile = {
   intro:
     "AI engineer at SONATRACH, graduate of ENSIA. I turn plain French and Arabic questions into correct queries, decisions and products that people actually use.",
   statement:
-    "I like the unglamorous part of AI: the pipeline between a messy human question and a correct answer from a real system. Cubes, databases, WhatsApp threads, chess engines. Ship it on-premise, measure it honestly, and make it fast enough that nobody notices the model.",
+    "I like the unglamorous part of AI: the pipeline between a messy human question and a correct answer from a real system. Cubes, databases, documents, chess engines. Ship it on-premise, measure it honestly, and make it fast enough that nobody notices the model.",
   location: "Algiers, Algeria",
   timeZone: "Africa/Algiers",
   email: "ahcene.abdoun@ensia.edu.dz",
@@ -102,35 +102,6 @@ export const projects: Project[] = [
       { value: "8", label: "pipeline stages" },
       { value: "5", label: "NER models benchmarked" },
       { value: "1", label: "on-premise deployment" },
-    ],
-    links: [],
-  },
-  {
-    slug: "tamam",
-    title: "Tamam",
-    tagline: "A Darija-first WhatsApp agent that confirms cash-on-delivery orders in minutes, day and night.",
-    year: "2026",
-    role: "Founder and engineer",
-    domain: "Conversational AI · E-commerce",
-    status: "In development",
-    stack: ["Python", "FastAPI", "WhatsApp Cloud API", "Gemini", "SQLite", "Pytest"],
-    visual: "chat",
-    problem:
-      "Algerian online shops lose money on refused cash-on-delivery parcels, and confirmation by phone is slow, costly and stops at night. Customers answer in Darija, French, Arabic script and Arabizi, often in the same message.",
-    approach: [
-      "An explicit state machine owns the conversation: confirm, check delivery, edit, ask a reason, hand off to a human. Buttons first, language model only for free text, and it never writes a price.",
-      "A rule-plus-LLM parser tuned for Darija and Arabizi, with low-confidence, angry or repeated unclear replies routed to the shop's own confirmer.",
-      "Three evaluation sets of real-style customer replies, including two held-out sets written after the parser was built, scored before any fix.",
-      "Delivery notes kept for the courier, item changes routed to a human, 58 wilayas resolved from free text, idempotent order intake from Google Sheets or CSV.",
-    ],
-    outcome: [
-      "Release gate: zero wrong confirmations and zero wrong cancellations on every evaluation set.",
-      "Running end to end against the WhatsApp Cloud API test number, with a stats endpoint for confirmation rate and time to confirm.",
-    ],
-    metrics: [
-      { value: "3", label: "evaluation sets" },
-      { value: "0", label: "wrong confirmations" },
-      { value: "94", label: "automated tests" },
     ],
     links: [],
   },
@@ -298,11 +269,11 @@ export const experience: Experience[] = [
 ];
 
 export const skills: SkillGroup[] = [
-  { name: "LLMs and NLP", items: ["Hugging Face Transformers", "Fine-tuning", "NER", "RAG", "Prompt and agent design", "Evaluation sets", "French, Arabic and Darija text"] },
+  { name: "LLMs and NLP", items: ["Hugging Face Transformers", "Fine-tuning", "NER", "RAG", "Prompt and agent design", "Evaluation sets", "French and Arabic text"] },
   { name: "Machine learning", items: ["PyTorch", "TensorFlow", "scikit-learn", "XGBoost", "Reinforcement learning", "Time series", "Computer vision"] },
   { name: "Data and BI", items: ["SQL", "MDX", "SSAS OLAP cubes", "Pandas", "NumPy", "Big data analytics"] },
   { name: "Backend and MLOps", items: ["Python", "FastAPI", "Docker", "Nginx", "Linux", "Git", "On-premise deployment"] },
-  { name: "Product", items: ["React", "TypeScript", "Flutter", "Dart", "Firebase", "WhatsApp Cloud API"] },
+  { name: "Product", items: ["React", "TypeScript", "Flutter", "Dart", "Firebase"] },
   { name: "Languages", items: ["Arabic, native", "French, fluent", "English, professional"] },
 ];
 
@@ -325,7 +296,6 @@ export const marquee: string[] = [
   "Docker",
   "React",
   "Flutter",
-  "WhatsApp Cloud API",
   "Reinforcement learning",
   "Time series",
 ];
