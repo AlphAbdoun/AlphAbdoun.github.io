@@ -6,15 +6,22 @@ import { easeOutExpo } from "../lib/motion";
 import { ArrowIcon, Reveal, SectionHeader } from "./primitives";
 import { ProjectVisual } from "./ProjectVisual";
 
-const spans = ["md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7", "md:col-span-7", "md:col-span-5", "md:col-span-12"];
+// Cards pair up as 7+5 then 5+7 so every row fills the 12 columns; an unpaired last card spans the full row.
+function spanFor(index: number, total: number): string {
+  if (index === total - 1 && total % 2 === 1) return "md:col-span-12";
+  const wideFirst = Math.floor(index / 2) % 2 === 0;
+  const isFirst = index % 2 === 0;
+  return wideFirst === isFirst ? "md:col-span-7" : "md:col-span-5";
+}
 
 interface CardProps {
   project: Project;
   index: number;
+  total: number;
   onOpen: (slug: string) => void;
 }
 
-function ProjectCard({ project, index, onOpen }: CardProps) {
+function ProjectCard({ project, index, total, onOpen }: CardProps) {
   const reduce = useReducedMotion();
   const cover = project.images?.[0];
   const [hover, setHover] = useState(false);
@@ -37,7 +44,7 @@ function ProjectCard({ project, index, onOpen }: CardProps) {
   };
 
   return (
-    <Reveal className={spans[index] ?? "md:col-span-6"} delay={(index % 2) * 0.08}>
+    <Reveal className={spanFor(index, total)} delay={(index % 2) * 0.08}>
       <motion.a
         href={`#case-${project.slug}`}
         onClick={(event: MouseEvent<HTMLAnchorElement>) => {
@@ -168,7 +175,7 @@ export function Work({ onOpen }: WorkProps) {
         />
         <div className="grid gap-x-8 gap-y-16 md:grid-cols-12">
           {projects.map((project, index) => (
-            <ProjectCard key={project.slug} project={project} index={index} onOpen={onOpen} />
+            <ProjectCard key={project.slug} project={project} index={index} total={projects.length} onOpen={onOpen} />
           ))}
         </div>
         <Archive />
