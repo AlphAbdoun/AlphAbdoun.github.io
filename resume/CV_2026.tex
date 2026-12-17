@@ -47,7 +47,7 @@ AI engineer at SONATRACH and ENSIA graduate in Artificial Intelligence and Data 
 interfaces to enterprise data: shipped an on-premise French assistant that turns questions into MDX over SSAS
 OLAP cubes at Air Algérie, and I build practical tools on the side, from a family appointment app to chess
 analysis software. Datathon winner (1\textsuperscript{st} DataHack 2026, 2\textsuperscript{nd} HAICK 2025), comfortable
-from model fine-tuning to FastAPI, Docker and on-premise deployment.
+from model fine-tuning to FastAPI services and on-premise deployment.
 
 \section*{Experience}
 
@@ -62,10 +62,12 @@ from model fine-tuning to FastAPI, Docker and on-premise deployment.
   \item Designed an eight-stage hybrid pipeline: LLM reformulation and intent classification, fine-tuned XLM-RoBERTa
         NER, lexicon enhancement, embedding-based measure linking, LLM semantic role assignment, dimension linking with
         disambiguation, and template-based MDX generation that keeps every query syntactically valid.
-  \item Benchmarked five NER approaches (CRF, BiLSTM-CRF, CamemBERT, XLM-RoBERTa, Gemma few-shot) on a custom
-        French BI dataset; XLM-RoBERTa achieved the best F1.
-  \item Delivered the full stack: FastAPI backend, React front end, PyTorch and Hugging Face training and serving,
-        Docker and Nginx on-premise deployment; wrote the adoption case (SWOT, Lean Canvas, financial projections, FMEA).
+  \item Benchmarked five NER approaches (CRF, BiLSTM-CRF, CamemBERT, XLM-RoBERTa, Gemma few-shot) on a 4,848-query
+        French BI test set; XLM-RoBERTa tied CamemBERT on micro-F1 and led on macro-F1 across three seeds (0.961).
+  \item Calibrated the measure-linking gate on a 100-query end-to-end benchmark: 85\% accuracy on the 68\% of turns it
+        auto-resolves, top-3 choices offered on the rest.
+  \item Delivered the full stack: FastAPI NER and chat services, Flask web layer executing MDX on SSAS, LLM on vLLM
+        with an all-local Ollama mode; wrote the adoption case (market analysis, financial projections, FMEA).
 \end{itemize}
 
 \vspace{5pt}
@@ -77,36 +79,42 @@ from model fine-tuning to FastAPI, Docker and on-premise deployment.
 
 \section*{Technical Skills}
 \begin{tabularx}{\textwidth}{@{}l X@{}}
-  \textbf{LLMs \& NLP} & Hugging Face Transformers, fine-tuning (XLM-RoBERTa, CamemBERT), NER, RAG, LLM agents and tool use, evaluation sets, French and Arabic text \\
-  \textbf{Machine Learning} & PyTorch, TensorFlow, Keras, scikit-learn, XGBoost, reinforcement learning (DQN), time series (ARIMA, SARIMA), OpenCV \\
+  \textbf{LLMs \& NLP} & Hugging Face Transformers, fine-tuning (XLM-RoBERTa, CamemBERT), NER, retrieval and RAG (FAISS), vLLM, Ollama, evaluation sets, French and Arabic text \\
+  \textbf{Machine Learning} & PyTorch, TensorFlow, Keras, scikit-learn, XGBoost, LightGBM, computer vision and knowledge distillation, time series (ARIMA, SARIMA), reinforcement learning, OpenCV \\
   \textbf{Data \& BI} & SQL, MDX, SSAS OLAP cubes, Pandas, NumPy, big data analytics and visualization \\
-  \textbf{Engineering} & Python, FastAPI, Docker, Nginx, Linux, Git, React, TypeScript, Flutter, Dart, Firebase, C, C++, Java, R, Bash \\
+  \textbf{Engineering} & Python, FastAPI, Flask, Node.js, Docker, Linux, Git, React, TypeScript, Flutter, Dart, Firebase, Kotlin, Jetpack Compose, Electron, C, C++, Java, R, Bash \\
   \textbf{Languages} & Arabic (native), French (fluent), English (professional) \\
 \end{tabularx}
 
 \section*{Selected Projects}
 \begin{itemize}
-  \project{Rappel Famille -- family appointment tracker (mobile)}{Personal}
-  {Mobile app my family uses to track every appointment in one place: doctors, school, car insurance renewals and
-  more, with reminders ahead of time.}
+  \project{\'Etude -- local chess game review (desktop)}{2026}
+  {Reviews every chess.com game with a local Stockfish: 11 move classes, accuracy, eval graph, mistakes turned into
+  puzzles and insights across all games. Node.js with no npm dependencies, vanilla JavaScript front end.}
 
-  \project{Chess Opening Trainer and Game Analyzer (desktop)}{Personal}
-  {Two desktop apps: one drills an opening repertoire by playing the opponent's book moves and checking yours; the
-  other analyses your games with a local chess engine, plots the evaluation and flags blunders, fully offline.}
+  \project{Pirc Trainer -- opening course trainer (desktop)}{2026}
+  {Electron app compiled from my opening course: 957 lines in one tree, 390 spaced-repetition drill cards and
+  Stockfish bots at eight levels that follow the course while in book.}
 
-  \project{Dhakirat El Djazair -- NLP with RAG}{Oct 2024 -- Mar 2025}
-  {Lightweight LLM with retrieval-augmented generation that answers Algerian history questions, with gamified quizzes.}
+  \project{Rappel Famille -- family appointment app (mobile)}{2026}
+  {Flutter app my family uses for every appointment: tested reminder planning, family sharing over Firestore with
+  one code and no accounts, one-page A4 print. 23 automated tests.}
 
-  \project{LLM-Assisted Game AI -- Reinforcement Learning}{Feb 2025 -- May 2025}
-  {SpyParty-style game with two DQN agents, enhanced by a local LLM (TinyLlama) for natural language reasoning.}
+  \project{Hamma Trees -- EXAI 2026 computer vision challenge}{2026}
+  {Ten tree species from video: eight frozen foundation models distilled into a 3.42M-parameter MobileNetV4
+  (0.878 macro-F1 on video cross-validation), unseen-species detection at 0.98 AUROC.}
 
-  \project{Wireless Intrusion Detection System}{Oct 2024 -- Apr 2025}
-  {Real-time network intrusion detector applying machine learning to wireless signals.}
+  \project{Secure Folder -- encrypted offline vault (Android)}{2026}
+  {Kotlin and Jetpack Compose; Tink streaming AES-256-GCM with PIN and biometric key wrapping, no network
+  permission, verified import and encrypted backup. 87 unit tests.}
 
-  \project{More}{2023 -- 2025}
-  {FIFA player price prediction (Random Forest, XGBoost); multi-factor authentication web app with face recognition;
-  C++ timetable generator with custom heuristics; FlashFrame, a mobile platform connecting users and photographers;
-  Limoncetto ordering app (HCI); CourseSeeker school platform.}
+  \project{Dhakirat El Djazair -- Arabic retrieval over school history}{2024 -- 2025}
+  {Scraped and OCR'd the curriculum into a corpus; compared TF-IDF, Word2Vec and multilingual embeddings over FAISS.}
+
+  \project{More}{2023 -- 2026}
+  {Streaming network forecasting (stacked LightGBM, XGBoost); marketplace deal hunter with a local LLM; wireless
+  intrusion detection on live Suricata flows; LLM-assisted spy game; FIFA price prediction; face recognition MFA;
+  C++ timetable generator; FlashFrame (Flutter); Limoncetto (HCI); CourseSeeker.}
 \end{itemize}
 
 \section*{Competitions \& Awards}
