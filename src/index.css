@@ -44,7 +44,6 @@
 
   body {
     margin: 0;
-    background: var(--color-bg);
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 16px;
@@ -75,13 +74,6 @@
     border-radius: 4px;
   }
 
-  @media (pointer: fine) {
-    html.has-cursor,
-    html.has-cursor a,
-    html.has-cursor button {
-      cursor: none;
-    }
-  }
 }
 
 @layer components {

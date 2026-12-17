@@ -1,12 +1,13 @@
+import { useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
 import { About } from "./components/About";
 import { CaseStudy } from "./components/CaseStudy";
 import { Contact } from "./components/Contact";
-import { Cursor } from "./components/Cursor";
 import { Experience } from "./components/Experience";
 import { Hero } from "./components/Hero";
 import { Marquee } from "./components/Marquee";
 import { Nav } from "./components/Nav";
+import { PointerGlow } from "./components/PointerGlow";
 import { hasSeenIntro, Preloader } from "./components/Preloader";
 import { ScrollProgress } from "./components/ScrollProgress";
 import { Awards, Skills } from "./components/Skills";
@@ -36,6 +37,7 @@ function setHash(value: string): void {
 function Page() {
   const lenis = useLenis();
   const pointerFine = usePointerFine();
+  const reduceMotion = useReducedMotion();
   const [introDone, setIntroDone] = useState(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     return reduce || hasSeenIntro();
@@ -76,7 +78,7 @@ function Page() {
         Skip to work
       </a>
       {introDone ? null : <Preloader onDone={finishIntro} />}
-      {pointerFine ? <Cursor /> : null}
+      {pointerFine && !reduceMotion ? <PointerGlow /> : null}
       <ScrollProgress />
       <Nav />
       <main>
