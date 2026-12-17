@@ -279,6 +279,9 @@ export const projects: Project[] = [
 export const archive: ArchiveItem[] = [
   { title: "Streaming network forecasting", year: "2026", domain: "Time series · Competition", stack: ["LightGBM", "XGBoost", "Stacking"], summary: "Forecast player buffer, TCP goodput and round-trip time 10 to 30 s ahead from 30 s of telemetry, with a stacked ensemble." },
   { title: "Marketplace deal hunter", year: "2026", domain: "LLM · Automation", stack: ["Ollama", "Qwen 2.5", "Playwright", "SQLite"], summary: "A local LLM reads messy multilingual listings, extracts specs and ranks the best-value deals, with phone alerts." },
+  { title: "Doctor's messaging assistant", year: "2026", domain: "LLM agents", stack: ["FastAPI", "vLLM", "Gemma", "WhatsApp Cloud API"], summary: "Agent with tools that answers patients for a doctor over WhatsApp, Telegram and Discord, served on vLLM." },
+  { title: "NANI?! anime quiz", year: "2026", domain: "Web game", stack: ["Node.js", "JavaScript"], summary: "Guessing game for family nights with a shared leaderboard over home Wi-Fi, zero dependencies and 53 tests." },
+  { title: "Voisinage", year: "2026", domain: "Web platform", stack: ["NestJS", "Prisma", "PostgreSQL", "React"], summary: "Residence management platform: buildings, tenants, reservations, maintenance and a neighbourhood marketplace." },
   { title: "Oil and gas price forecasting", year: "2024", domain: "Time series · NAFTAL", stack: ["ARIMA", "SARIMA", "Regression"], summary: "2025 price forecasts for gas, oil and unleaded gasoline, validated with industry experts." },
   { title: "Wireless intrusion detection", year: "2024 – 2025", domain: "Security · ML", stack: ["Random forest", "PCA", "Suricata"], summary: "Flow classifier that labels live Suricata traffic, tested against a SYN-flood generator." },
   { title: "LLM-assisted spy game", year: "2025", domain: "Reinforcement learning · LLMs", stack: ["Python", "Reinforcement learning", "Flask"], summary: "SpyParty-style social deduction game with reinforcement learning agents and a local LLM." },
@@ -288,6 +291,7 @@ export const archive: ArchiveItem[] = [
   { title: "Multi-factor authentication", year: "2024", domain: "Security · Web", stack: ["Face recognition", "Web"], summary: "Email, password and face recognition login with full audit logging." },
   { title: "Timetable generator", year: "2024", domain: "Optimization · C++", stack: ["C++", "Heuristics", "GUI"], summary: "Desktop timetable generator built on custom scheduling heuristics." },
   { title: "FlashFrame", year: "2023 – 2024", domain: "Mobile", stack: ["Flutter", "Firebase"], summary: "Marketplace connecting people with photographers: portfolios, booking, messaging." },
+  { title: "Odoo module", year: "2025", domain: "ERP", stack: ["Odoo", "Python", "Docker Compose"], summary: "Custom Odoo addon developed in a Docker Compose environment." },
   { title: "CourseSeeker", year: "2023", domain: "Web platform", stack: ["Web app"], summary: "School platform for course content, announcements and progress tracking." },
 ];
 
