@@ -199,6 +199,37 @@ export const projects: Project[] = [
     links: [],
   },
   {
+    slug: "facture-dz",
+    title: "Facture DZ",
+    tagline: "Invoices and quotes that follow Algerian rules, made offline in the browser.",
+    year: "2026",
+    role: "Designer and developer",
+    domain: "Web · Small business",
+    status: "Personal",
+    stack: ["React", "TypeScript", "Vite", "Vitest", "PWA"],
+    visual: "board",
+    images: [
+      { kind: "desktop", src: "projects/facture-dz/editor.webp", alt: "Facture DZ editor: an issued invoice with two lines next to its A4 preview, showing TVA, the cash stamp duty and the amount in French and Arabic words, with demo data", width: 1440, height: 900 },
+      { kind: "desktop", src: "projects/facture-dz/documents.webp", alt: "Facture DZ document list with totals, status badges and search, filled with demo data", width: 1440, height: 900 },
+    ],
+    problem:
+      "Freelancers and small shops in Algeria still write invoices in Word or Excel. The legal mentions, the TVA per rate, the stamp duty on cash payments and the amount in words are easy to get wrong, and most invoicing tools ignore them.",
+    approach: [
+      "Invoices and quotes carry the mentions the law asks for: NIF, RC, NIS and AI for both parties, numbering that is chronological and gap-free per year, and cancelled invoices that stay in the series.",
+      "Money is kept as integer centimes; TVA at 19, 9 or 0 % is computed once per rate, and the IFU regime drops it with the printed mention.",
+      "Stamp duty on cash payments follows the 2025 finance law brackets, rounded per started 100 DA with a 5 DA minimum; card and transfer payments are exempt.",
+      "Amounts are written out in French and in Arabic with the right noun agreement, and an A4 print stylesheet turns each document into a one-page PDF.",
+      "Everything stays in the browser: local storage, JSON backup and restore, and an installable offline app.",
+    ],
+    outcome: ["Quotes convert to invoices in one step, issued documents are locked, and the whole app works with no account and no server.", "Screens shown here use invented demo data."],
+    metrics: [
+      { value: "55", label: "automated tests" },
+      { value: "2", label: "languages for amounts in words" },
+      { value: "0", label: "servers or accounts" },
+    ],
+    links: [{ label: "Source on GitHub", href: "https://github.com/AlphAbdoun/facture-dz" }],
+  },
+  {
     slug: "hamma-trees",
     title: "Hamma Trees",
     tagline: "Recognise ten tree species from video, flag the ones never seen, and rank the look-alikes.",
