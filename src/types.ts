@@ -9,13 +9,22 @@ export type ProjectVisual =
   | "board"
   | "evaluation"
   | "retrieval"
-  | "agents";
+  | "species"
+  | "vault";
 
-export type ProjectStatus = "In production" | "In development" | "Personal" | "Academic";
+export type ProjectStatus = "In production" | "In development" | "Personal" | "Academic" | "Competition";
 
 export interface Metric {
   value: string;
   label: string;
+}
+
+export interface ProjectImage {
+  kind: "desktop" | "mobile";
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
 }
 
 export interface Project {
@@ -33,8 +42,8 @@ export interface Project {
   outcome: string[];
   metrics: Metric[];
   links: ExternalLink[];
-  /** Facts still awaiting confirmation; rendered as a discreet note. */
-  pending?: string;
+  /** Screenshots; the first one is the card cover. Without them the illustrated visual is shown. */
+  images?: ProjectImage[];
 }
 
 export interface ArchiveItem {

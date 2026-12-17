@@ -142,7 +142,6 @@ export function CaseStudy({ slug, onClose, onNavigate }: CaseStudyProps) {
                       </li>
                     ))}
                   </ul>
-                  {project.pending ? <p className="mt-8 font-mono text-[12px] text-faint">Coming soon: {project.pending}</p> : null}
                   {project.links.length > 0 ? (
                     <div className="mt-10 flex flex-wrap gap-3">
                       {project.links.map((link) => (

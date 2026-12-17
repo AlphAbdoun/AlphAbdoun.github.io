@@ -174,28 +174,67 @@ function Retrieval({ active }: { active: boolean }) {
   );
 }
 
-function Agents({ active }: { active: boolean }) {
+const species = [
+  { name: "Ficus macrophylla", score: 0.81 },
+  { name: "Platanus", score: 0.11 },
+  { name: "Ceiba", score: 0.05 },
+];
+
+function Species({ active }: { active: boolean }) {
   return (
-    <div className="relative flex h-full w-full items-center justify-around px-10">
-      {["Spy", "Sniper"].map((name, index) => (
-        <div key={name} className="flex flex-col items-center gap-3">
+    <div className="flex h-full w-full items-center justify-center px-8 pt-12 sm:pt-0">
+      <div className="w-full max-w-[340px] space-y-2 sm:space-y-3">
+        {species.map((item, index) => (
+          <div key={item.name} className="space-y-1.5">
+            <div className="flex justify-between font-mono text-[11px]">
+              <span className={index === 0 ? "text-ink" : "text-muted"}>{item.name}</span>
+              <span className="text-muted">{item.score.toFixed(2)}</span>
+            </div>
+            <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+              <motion.div
+                className={`h-full origin-left rounded-full ${index === 0 ? "bg-accent" : "bg-white/30"}`}
+                animate={{ scaleX: active ? item.score : item.score * 0.4 }}
+                transition={{ delay: active ? index * 0.08 : 0, duration: 0.7 }}
+              />
+            </div>
+          </div>
+        ))}
+        <motion.p
+          className="flex justify-between border-t border-white/10 pt-2 font-mono text-[11px] text-muted sm:pt-3"
+          animate={{ opacity: active ? 1 : 0.5 }}
+        >
+          <span>unseen species</span>
+          <span className="text-code">0.04</span>
+        </motion.p>
+      </div>
+    </div>
+  );
+}
+
+function Vault({ active }: { active: boolean }) {
+  return (
+    <div className="flex h-full w-full items-center justify-center gap-8 px-6">
+      <div className="grid grid-cols-3 gap-1.5">
+        {Array.from({ length: 9 }, (_, index) => (
           <motion.div
-            className="flex h-16 w-16 items-center justify-center rounded-full border font-mono text-[11px]"
+            key={index}
+            className="h-9 w-9 rounded-md border border-white/10"
             animate={{
-              borderColor: active ? (index === 0 ? "rgba(255,77,46,0.8)" : "rgba(185,194,255,0.8)") : "rgba(255,255,255,0.14)",
-              scale: active ? 1.06 : 1,
+              backgroundColor: active ? "rgba(255,255,255,0.02)" : "rgba(255,255,255,0.08)",
+              filter: active ? "blur(3px)" : "blur(0px)",
             }}
-          >
-            DQN
-          </motion.div>
-          <span className="label">{name}</span>
-        </div>
-      ))}
+            transition={{ delay: active ? index * 0.04 : 0, duration: 0.4 }}
+          />
+        ))}
+      </div>
       <motion.div
-        className="absolute left-1/2 top-[22%] max-w-[46%] -translate-x-1/2 rounded-xl border border-white/10 bg-bg/80 px-3 py-2 text-center text-[11.5px] text-muted"
-        animate={{ opacity: active ? 1 : 0, y: active ? 0 : 6 }}
+        className="flex h-16 w-16 items-center justify-center rounded-2xl border"
+        animate={{ borderColor: active ? "rgba(255,77,46,0.7)" : "rgba(255,255,255,0.14)" }}
       >
-        "The guest by the window keeps glancing at the statue."
+        <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="9" rx="2" />
+          <motion.path d="M8 11V8a4 4 0 0 1 8 0v3" animate={{ y: active ? 0 : -2 }} />
+        </svg>
       </motion.div>
     </div>
   );
@@ -213,7 +252,9 @@ export function ProjectVisual({ kind, active }: VisualProps) {
       return <Evaluation active={active} />;
     case "retrieval":
       return <Retrieval active={active} />;
-    case "agents":
-      return <Agents active={active} />;
+    case "species":
+      return <Species active={active} />;
+    case "vault":
+      return <Vault active={active} />;
   }
 }
