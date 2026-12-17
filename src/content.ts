@@ -227,7 +227,7 @@ export const projects: Project[] = [
       { value: "2", label: "languages for amounts in words" },
       { value: "0", label: "servers or accounts" },
     ],
-    links: [],
+    links: [{ label: "Source on GitHub", href: "https://github.com/AlphAbdoun/facture-dz" }],
   },
   {
     slug: "hamma-trees",
