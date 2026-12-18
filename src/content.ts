@@ -199,6 +199,36 @@ export const projects: Project[] = [
     links: [],
   },
   {
+    slug: "kharja",
+    title: "Kharja",
+    tagline: "Split the costs of a trip or an outing and settle up with the fewest transfers, offline.",
+    year: "2026",
+    role: "Designer and developer",
+    domain: "Web · Everyday use",
+    status: "Personal",
+    stack: ["Svelte 5", "TypeScript", "Vite", "Vitest", "PWA"],
+    visual: "board",
+    images: [
+      { kind: "desktop", src: "projects/kharja/screens.webp", alt: "Kharja on a phone: the expenses of a weekend group, each person's balance, and the four transfers that settle it, with invented demo data", width: 1440, height: 900 },
+      { kind: "desktop", src: "projects/kharja/form.webp", alt: "Kharja home screen with a group list and the new expense form split equally between five people, with invented demo data", width: 1440, height: 900 },
+    ],
+    problem:
+      "After a weekend away or a dinner, someone always ends up doing the sums in a chat: who paid the flat, who paid the fuel, and who now owes whom. The usual apps want everyone to sign up, and their transfer lists are longer than they need to be.",
+    approach: [
+      "Expenses split equally, by shares or by exact amounts, in integer centimes with largest-remainder rounding so every share adds up to the total.",
+      "Settlement looks for the largest number of subgroups whose balances sum to zero, with a dynamic program over subsets, which gives the minimum number of transfers for up to 16 people; larger groups fall back to a greedy match.",
+      "A group can be shared as a link that carries the whole group, compressed and base64url encoded in the URL fragment, so nothing is uploaded; imported data is validated before it is saved.",
+      "Reimbursements are recorded as transfers, so marking one as paid updates every balance at once.",
+    ],
+    outcome: ["An installable app that works offline, with no account and no server.", "Screens shown here use invented demo data."],
+    metrics: [
+      { value: "49", label: "automated tests" },
+      { value: "n − k", label: "transfers, k zero-sum subgroups" },
+      { value: "0", label: "servers or accounts" },
+    ],
+    links: [{ label: "Source on GitHub", href: "https://github.com/AlphAbdoun/kharja" }],
+  },
+  {
     slug: "facture-dz",
     title: "Facture DZ",
     tagline: "Invoices and quotes that follow Algerian rules, made offline in the browser.",

@@ -7,6 +7,7 @@
 \usepackage{xcolor}
 \usepackage{titlesec}
 \usepackage{graphicx}
+\usepackage{needspace}
 \usepackage{tabularx}
 \usepackage[hidelinks]{hyperref}
 
@@ -27,7 +28,7 @@
   \textbf{#1} \hfill {\color{muted}#2}\\
   {\itshape #3} \hfill {\color{muted}#4}\par}
 \newcommand{\project}[3]{%
-  \item \textbf{#1} \hfill {\color{muted}\small #2}\\ #3}
+  \needspace{3\baselineskip}\item \textbf{#1} \hfill {\color{muted}\small #2}\\* #3}
 
 \begin{document}
 
@@ -99,6 +100,10 @@ from model fine-tuning to FastAPI services and on-premise deployment.
   \project{Rappel Famille -- family appointment app (mobile)}{2026}
   {Flutter app my family uses for every appointment: tested reminder planning, family sharing over Firestore with
   one code and no accounts, one-page A4 print. 23 automated tests.}
+
+  \project{Kharja -- shared expense splitter for trips and outings (web)}{2026}
+  {Svelte 5 and TypeScript PWA: equal, share or exact splits in integer centimes, settlement with the minimum number of
+  transfers (subset dynamic programming), groups shared as a compressed link with no server. 49 tests.}
 
   \project{Facture DZ -- offline invoicing for Algerian businesses (web)}{2026}
   {React and TypeScript PWA: invoices and quotes with NIF, RC and NIS, per-rate TVA, cash stamp duty brackets (LF 2025),
