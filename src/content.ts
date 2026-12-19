@@ -199,6 +199,36 @@ export const projects: Project[] = [
     links: [],
   },
   {
+    slug: "doublon",
+    title: "Doublon",
+    tagline: "Find duplicate photos, resized and recompressed copies included, and keep only the best one.",
+    year: "2026",
+    role: "Designer and developer",
+    domain: "Desktop · Everyday use",
+    status: "Personal",
+    stack: ["Python", "PySide6 (Qt 6)", "Pillow", "NumPy", "SQLite", "pytest"],
+    visual: "board",
+    images: [
+      { kind: "desktop", src: "projects/doublon/similar.webp", alt: "Doublon window: a group of three near-identical photos from a holiday folder, a phone backup and WhatsApp, with the full-size original marked to keep, using invented demo images", width: 1440, height: 900 },
+      { kind: "desktop", src: "projects/doublon/exact.webp", alt: "Doublon window showing two byte-identical copies, the group list with the space each group frees, and the trash and move buttons, using invented demo images", width: 1440, height: 900 },
+    ],
+    problem:
+      "Family photo folders fill up with the same picture several times: the original, the WhatsApp copy, the phone backup, an edited export. Byte comparison only catches exact copies, and deleting by hand is slow and risky.",
+    approach: [
+      "Two 64-bit perceptual hashes per photo after EXIF rotation: a difference hash on a 9x8 thumbnail and a DCT hash on the 8x8 lowest frequencies of a 32x32 thumbnail. A pair matches only when both are within the chosen Hamming distance.",
+      "A BK-tree prunes the search with the triangle inequality instead of comparing every pair, and union-find joins matches into groups with byte-identical copies folded in.",
+      "Each group keeps the copy with the most pixels, then the least compressed file; the rest go to the system trash or to a folder that mirrors their original place. Nothing is deleted outright.",
+      "Hashes are cached in SQLite by path, size and modification time, JPEGs are decoded at reduced size, and photos are hashed in parallel off the UI thread.",
+    ],
+    outcome: ["A Qt desktop app plus a command line scan with CSV reports, tested on Linux, Windows and macOS.", "Screens shown here use invented demo images."],
+    metrics: [
+      { value: "28", label: "automated tests" },
+      { value: "2", label: "perceptual hashes per photo" },
+      { value: "0", label: "files deleted outright" },
+    ],
+    links: [{ label: "Source on GitHub", href: "https://github.com/AlphAbdoun/doublon" }],
+  },
+  {
     slug: "kharja",
     title: "Kharja",
     tagline: "Split the costs of a trip or an outing and settle up with the fewest transfers, offline.",
