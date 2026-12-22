@@ -199,6 +199,40 @@ export const projects: Project[] = [
     links: [],
   },
   {
+    slug: "raqib",
+    title: "Raqib",
+    tagline: "Predict how many cycles each engine has left, with a calibrated range, and warn before it fails.",
+    year: "2026",
+    role: "ML engineer, end to end",
+    domain: "Predictive maintenance · NASA C-MAPSS",
+    status: "Personal",
+    stack: ["Python", "scikit-learn", "PyTorch", "FastAPI", "React", "TypeScript", "Docker"],
+    visual: "evaluation",
+    images: [
+      { kind: "desktop", src: "projects/raqib/fleet.webp", alt: "Raqib fleet dashboard: 24 engines ranked by remaining useful life with 80 percent ranges, and the selected engine's RUL trend falling toward zero with its sensor sparklines", width: 1440, height: 900 },
+      { kind: "desktop", src: "projects/raqib/alerts.webp", alt: "Raqib dashboard lower half: active maintenance alerts per engine with acknowledge buttons, and per-sensor drift bars against the 0.2 stability limit", width: 1440, height: 900 },
+    ],
+    problem:
+      "Turbofan engines wear out gradually, but the sensors that record it are noisy and shift with every flight condition. Maintenance teams need a remaining-life estimate they can trust, a range that means what it says, and an early sign when an engine stops behaving like a healthy one.",
+    approach: [
+      "Preprocessing fitted on training engines only: flat sensors dropped, flight conditions found by clustering the operating settings, each sensor standardised within its condition, validation always split by engine.",
+      "Gradient boosting on window features (level, spread, slope, change) against ridge, a 1D CNN and an LSTM averaged over five seeds; the boosting model stayed the most accurate on all four sets.",
+      "Intervals from quantile models, conformally calibrated on held-out engines separately for near-failure, mid-life and healthy engines, which lifted coverage on the two-fault sets from 0.71 and 0.74 to above 0.8.",
+      "PCA health monitoring (T2 and SPE) fitted on early-life cycles, PSI drift checks against training data, and a FastAPI service that reassesses each engine on every reading and raises alerts.",
+      "React and TypeScript fleet dashboard, and a Docker Compose stack that fetches the data, trains, serves and replays a fleet.",
+    ],
+    outcome: [
+      "Test RMSE of 13.6 to 14.3 cycles across the four C-MAPSS sets, with 80 % ranges covering 82 to 86 % of engines.",
+      "On held-out engines replayed through the live service, every engine was warned before failing, a median of 28 to 30 cycles ahead.",
+    ],
+    metrics: [
+      { value: "13.6", label: "test RMSE on FD001, cycles" },
+      { value: "0.82–0.86", label: "coverage of the 80 % range" },
+      { value: "100 %", label: "held-out engines warned before failure" },
+    ],
+    links: [{ label: "Source on GitHub", href: "https://github.com/AlphAbdoun/raqib" }],
+  },
+  {
     slug: "doublon",
     title: "Doublon",
     tagline: "Find duplicate photos, resized and recompressed copies included, and keep only the best one.",
