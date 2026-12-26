@@ -199,6 +199,40 @@ export const projects: Project[] = [
     links: [],
   },
   {
+    slug: "tabaqa",
+    title: "Tabaqa",
+    tagline: "Read a well log file and label the rock type every 15 cm, with a confidence that means what it says.",
+    year: "2026",
+    role: "ML engineer, end to end",
+    domain: "Geoscience · FORCE 2020 well logs",
+    status: "Personal",
+    stack: ["Python", "scikit-learn", "PyTorch", "FastAPI", "React", "TypeScript", "Docker"],
+    visual: "strata",
+    images: [
+      { kind: "desktop", src: "projects/tabaqa/well.webp", alt: "Tabaqa viewer: gamma ray, resistivity, density-neutron and sonic tracks beside the predicted lithology column, its confidence and the lithology recorded in the file", width: 1560, height: 960 },
+      { kind: "desktop", src: "projects/tabaqa/detail.webp", alt: "Tabaqa viewer zoomed on a carbonate interval, with red marks where the prediction disagrees with the file and class probabilities at the cursor", width: 1560, height: 960 },
+    ],
+    problem:
+      "Geologists label rock types along a well by hand, from logs that are often incomplete: a density or sonic run is missing, units differ between contractors and curves have a dozen names. A model is only useful there if it reads real LAS files, copes with missing curves and says how sure it is at each depth.",
+    approach: [
+      "FORCE 2020 data, 98 training wells and 20 test wells from the Norwegian shelf, scored with the competition's penalty matrix and always validated with whole wells held out.",
+      "Gradient boosting on depth-window features against a sequence model of dilated convolutions and a bidirectional GRU, trained with curve dropout and a penalty-aware loss, then temperature-calibrated.",
+      "A per-sample ensemble that averages the two where density, neutron and sonic were logged and trusts the sequence model alone elsewhere.",
+      "A LAS reader that maps curve aliases, converts units and depth, and resamples to the training grid; a FastAPI service returning JSON, CSV or a new LAS file.",
+      "React and TypeScript well-log viewer with log tracks, a lithology column in mud-log symbols, confidence and disagreements with the file, packaged with Docker Compose.",
+    ],
+    outcome: [
+      "On the ten hidden test wells read from their original LAS files, 77.5 % of samples labelled correctly with a penalty score of -0.571, in 1 to 2 seconds a well.",
+      "Without the stratigraphic column, the sequence model and ensemble take the hidden-test score from -0.727 to -0.548, and stay within about 0.1 when key curves are removed.",
+    ],
+    metrics: [
+      { value: "77.5 %", label: "accuracy on hidden test wells from LAS" },
+      { value: "-0.548", label: "hidden-test penalty score, logs only" },
+      { value: "0.028", label: "calibration error of the confidence" },
+    ],
+    links: [{ label: "Source on GitHub", href: "https://github.com/AlphAbdoun/tabaqa" }],
+  },
+  {
     slug: "raqib",
     title: "Raqib",
     tagline: "Predict how many cycles each engine has left, with a calibrated range, and warn before it fails.",

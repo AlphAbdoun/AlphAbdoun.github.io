@@ -8,6 +8,7 @@ export type ProjectVisual =
   | "calendar"
   | "board"
   | "evaluation"
+  | "strata"
   | "retrieval"
   | "species"
   | "vault";

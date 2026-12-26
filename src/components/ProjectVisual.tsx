@@ -141,6 +141,66 @@ function Evaluation({ active }: { active: boolean }) {
   );
 }
 
+const layers = [
+  { depth: 0, colour: "#7f8c8d" },
+  { depth: 0.22, colour: "#f4d03f" },
+  { depth: 0.38, colour: "#7f8c8d" },
+  { depth: 0.52, colour: "#5dade2" },
+  { depth: 0.6, colour: "#7f8c8d" },
+  { depth: 0.74, colour: "#f4d03f" },
+  { depth: 0.86, colour: "#e8daef" },
+];
+const gamma = [0.72, 0.78, 0.7, 0.76, 0.74, 0.3, 0.24, 0.28, 0.22, 0.7, 0.8, 0.74, 0.18, 0.15, 0.2, 0.76, 0.7, 0.78, 0.26, 0.2, 0.25, 0.1, 0.08];
+
+function Strata({ active }: { active: boolean }) {
+  const height = 140;
+  const points = gamma.map((value, index) => `${(20 + value * 120).toFixed(1)},${((index / (gamma.length - 1)) * height).toFixed(1)}`);
+  return (
+    <div className="flex h-full w-full items-center justify-center px-6">
+      <svg viewBox={`0 0 320 ${height}`} className="w-full max-w-[420px]" aria-hidden="true">
+        <rect x="14" y="0" width="132" height={height} fill="none" stroke="rgba(255,255,255,0.12)" />
+        <motion.polyline
+          points={points.join(" ")}
+          fill="none"
+          stroke="#eeece7"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+          initial={false}
+          animate={{ pathLength: active ? 1 : 0.55 }}
+          transition={{ duration: 0.9 }}
+        />
+        {layers.map((layer, index) => {
+          const next = layers[index + 1]?.depth ?? 1;
+          return (
+            <motion.rect
+              key={layer.depth}
+              x="170"
+              width="64"
+              y={layer.depth * height}
+              height={(next - layer.depth) * height}
+              fill={layer.colour}
+              initial={false}
+              animate={{ opacity: active ? 1 : 0.35, x: active ? 170 : 160 }}
+              transition={{ duration: 0.5, delay: active ? index * 0.06 : 0 }}
+            />
+          );
+        })}
+        <motion.rect
+          x="246"
+          y={0.52 * height}
+          width="8"
+          height={0.08 * height}
+          fill="#ff4d2e"
+          animate={{ opacity: active ? 1 : 0 }}
+        />
+        <text x="258" y={0.52 * height + 10} fill="#ff4d2e" fontSize="11" fontFamily="Geist Mono, monospace">
+          0.91
+        </text>
+      </svg>
+    </div>
+  );
+}
+
 const lessons = [
   { title: "الاحتلال", year: "1830" },
   { title: "الثورة التحريرية", year: "1954" },
@@ -262,6 +322,8 @@ export function ProjectVisual({ kind, active }: VisualProps) {
       return <Board active={active} />;
     case "evaluation":
       return <Evaluation active={active} />;
+    case "strata":
+      return <Strata active={active} />;
     case "retrieval":
       return <Retrieval active={active} />;
     case "species":
