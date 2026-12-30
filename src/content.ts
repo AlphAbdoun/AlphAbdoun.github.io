@@ -199,6 +199,40 @@ export const projects: Project[] = [
     links: [],
   },
   {
+    slug: "khaliya",
+    title: "Khaliya",
+    tagline: "Find the damaged cells in a solar module from one electroluminescence image, with a heat map of each defect.",
+    year: "2026",
+    role: "ML engineer, end to end",
+    domain: "Solar energy · Computer vision",
+    status: "Personal",
+    stack: ["Python", "PyTorch", "scikit-learn", "FastAPI", "React", "TypeScript", "Docker"],
+    visual: "cells",
+    images: [
+      { kind: "desktop", src: "projects/khaliya/mono.webp", alt: "Khaliya viewer on a monocrystalline test module: cells bordered by defect probability, red heat maps on inactive areas, the experts' defective cells ringed, and a zoom on one cell with its grade probabilities", width: 1560, height: 960 },
+      { kind: "desktop", src: "projects/khaliya/poly.webp", alt: "Khaliya viewer on a cracked polycrystalline test module: 42 of 44 defective cells caught with no false alarms", width: 1560, height: 960 },
+    ],
+    problem:
+      "Electroluminescence imaging shows cracks, broken fingers and dead areas in solar cells, but someone still has to look at every cell of every module. A model is only useful there if it works on modules it has never seen, says how sure it is, and shows where it sees the defect.",
+    approach: [
+      "ELPV dataset, 2,624 cells from 44 modules graded by experts; nine whole modules held out for testing and every other choice made on out-of-fold scores of the rest.",
+      "Gradient boosting on exposure-normalised image features against residual CNNs trained from scratch, one per fold, with an ordinal head over the four defect grades and eight-view averaging.",
+      "Per-threshold calibration fitted out of fold, a blend with the boosting model, and class activation heat maps for every cell.",
+      "Whole-module scanning: cells cut along the dark gaps, layout and mono or poly type detected, then a FastAPI service and command line returning JSON, CSV or an annotated picture.",
+      "React and TypeScript viewer with the module map, heat maps, a movable flagging threshold, cell zoom and comparison with the experts' grades, packaged with Docker Compose.",
+    ],
+    outcome: [
+      "On the nine held-out modules, scanned from whole module images, defective cells are flagged with 92 % precision and an F1 of 0.76, and the stated probability is within 4 points of the observed rate.",
+      "Layout and cell type were found correctly on all nine test modules, and a module is scored with heat maps in about 5 seconds on a CPU.",
+    ],
+    metrics: [
+      { value: "92 %", label: "precision on unseen modules" },
+      { value: "0.87", label: "AUC from whole module images" },
+      { value: "0.04", label: "calibration error of the probability" },
+    ],
+    links: [{ label: "Source on GitHub", href: "https://github.com/AlphAbdoun/khaliya" }],
+  },
+  {
     slug: "tabaqa",
     title: "Tabaqa",
     tagline: "Read a well log file and label the rock type every 15 cm, with a confidence that means what it says.",

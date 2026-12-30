@@ -201,6 +201,43 @@ function Strata({ active }: { active: boolean }) {
   );
 }
 
+const defects: Record<number, number> = { 3: 0.95, 14: 0.7, 15: 0.9, 22: 0.55, 38: 0.85, 41: 0.6, 47: 0.98 };
+
+function Cells({ active }: { active: boolean }) {
+  const cols = 10;
+  const size = 26;
+  const gap = 4;
+  return (
+    <div className="flex h-full w-full items-center justify-center px-6">
+      <svg viewBox={`0 0 ${cols * (size + gap)} ${6 * (size + gap)}`} className="w-full max-w-[420px]" aria-hidden="true">
+        {Array.from({ length: 60 }, (_, i) => {
+          const x = (i % cols) * (size + gap);
+          const y = Math.floor(i / cols) * (size + gap);
+          const p = defects[i];
+          return (
+            <g key={i}>
+              <rect x={x} y={y} width={size} height={size} rx="2" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.14)" />
+              {p !== undefined && (
+                <motion.rect
+                  x={x}
+                  y={y}
+                  width={size}
+                  height={size}
+                  rx="2"
+                  fill="#ff4d2e"
+                  initial={false}
+                  animate={{ opacity: active ? p : 0.15 }}
+                  transition={{ duration: 0.5, delay: active ? (i % 7) * 0.05 : 0 }}
+                />
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
 const lessons = [
   { title: "الاحتلال", year: "1830" },
   { title: "الثورة التحريرية", year: "1954" },
@@ -322,6 +359,8 @@ export function ProjectVisual({ kind, active }: VisualProps) {
       return <Board active={active} />;
     case "evaluation":
       return <Evaluation active={active} />;
+    case "cells":
+      return <Cells active={active} />;
     case "strata":
       return <Strata active={active} />;
     case "retrieval":

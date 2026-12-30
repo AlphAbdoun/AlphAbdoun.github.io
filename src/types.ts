@@ -9,6 +9,7 @@ export type ProjectVisual =
   | "board"
   | "evaluation"
   | "strata"
+  | "cells"
   | "retrieval"
   | "species"
   | "vault";
